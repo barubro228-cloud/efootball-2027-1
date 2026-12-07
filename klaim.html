@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klaim Hadiah Koin & Voucher | eFootball 2027</title>
+  <style>
+    :root {
+      --bg-dark: #060b28;
+      --bg-card: #0e1642;
+      --neon-yellow: #ffe600;
+      --neon-pink: #ff0055;
+      --text-light: #ffffff;
+      --text-muted: #b0b8d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+    
+    header {
+      background: rgba(6, 11, 40, 0.95);
+      border-bottom: 2px solid var(--neon-yellow);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.4rem; font-weight: 900; color: var(--neon-yellow); text-decoration: none; }
+    .logo span { color: var(--neon-pink); }
+    nav a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { color: var(--neon-yellow); }
+
+    .container { max-width: 600px; margin: 40px auto; padding: 0 5%; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,230,0,0.3);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h1 { color: var(--neon-yellow); font-size: 1.7rem; margin-bottom: 10px; text-transform: uppercase; }
+    p.desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; }
+    
+    .form-group { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
+    input, select {
+      width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2c3a7a;
+      background: #060b28; color: #fff; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--neon-yellow); }
+    
+    .btn {
+      width: 100%;
+      background: var(--neon-yellow);
+      color: #060b28;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #ffffff; }
+    .alert-box {
+      background: rgba(255, 0, 85, 0.15);
+      border-left: 4px solid var(--neon-pink);
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: #ffd6e4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">eFOOTBALL <span>2027</span></a>
+    <nav>
+      <a href="index.html">← Kembali ke Beranda</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h1>Klaim Hadiah Koin / Voucher</h1>
+      <p class="desc">Khusus pemenang turnamen & giveaway komunitas. Hadiah dikirim dalam bentuk kode voucher atau saldo top-up koin.</p>
+
+      <div class="alert-box">
+        <strong>Keamanan Akun:</strong> Admin tidak pernah meminta email atau password KONAMI ID. Cukup masukkan User ID publik & tujuan pengiriman voucher.
+      </div>
+
+      <form onsubmit="kirimKlaim(event)">
+        <div class="form-group">
+          <label>Nickname dalam Game</label>
+          <input type="text" id="nickname" placeholder="Contoh: GarudaFC" required>
+        </div>
+
+        <div class="form-group">
+          <label>User ID eFootball 2027 (9 Digit)</label>
+          <input type="text" id="userid" placeholder="Contoh: 123-456-789" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nominal Hadiah Koin</label>
+          <select id="nominal">
+            <option value="130 eFootball Coins (Voucher)">130 eFootball Coins</option>
+            <option value="300 eFootball Coins (Voucher)">300 eFootball Coins</option>
+            <option value="550 eFootball Coins (Voucher)">550 eFootball Coins</option>
+            <option value="1040 eFootball Coins (Voucher)">1040 eFootball Coins</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Bentuk Pengiriman Hadiah</label>
+          <select id="jenis">
+            <option value="Kode Voucher Google Play (Android)">Kode Voucher Google Play (Android)</option>
+            <option value="Saldo DANA / GoPay untuk Top-Up">Saldo DANA / GoPay untuk Top-Up</option>
+            <option value="Kode Gift Card App Store (iOS)">Kode Gift Card App Store (iOS)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor WhatsApp / E-Wallet Penerima</label>
+          <input type="tel" id="tujuan" placeholder="Contoh: 0812xxxxxxxx" required>
+        </div>
+
+        <button type="submit" class="btn">Kirim Permintaan Klaim ke Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function kirimKlaim(e) {
+      e.preventDefault();
+      // GANTI DENGAN NOMOR WHATSAPP ADMIN (awali dengan 62)
+      const nomorAdmin = "6281234567890"; 
+
+      const nickname = document.getElementById("nickname").value;
+      const userid = document.getElementById("userid").value;
+      const nominal = document.getElementById("nominal").value;
+      const jenis = document.getElementById("jenis").value;
+      const tujuan = document.getElementById("tujuan").value;
+
+      const pesan = `Halo Admin, saya ingin mengajukan *KLAIM HADIAH KOIN eFootball 2027*:%0A%0A` +
+                    `• *Nickname:* ${nickname}%0A` +
+                    `• *User ID:* ${userid}%0A` +
+                    `• *Hadiah:* ${nominal}%0A` +
+                    `• *Metode:* ${jenis}%0A` +
+                    `• *No. Tujuan:* ${tujuan}%0A%0A` +
+                    `Mohon diverifikasi, terima kasih!`;
+
+      window.open(`https://wa.me{nomorAdmin}?text=${pesan}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
