@@ -15,7 +15,6 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
-    
     header {
       background: rgba(6, 11, 40, 0.95);
       border-bottom: 2px solid var(--neon-yellow);
@@ -28,7 +27,6 @@
     .logo span { color: var(--neon-pink); }
     nav a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
     nav a:hover { color: var(--neon-yellow); }
-
     .container { max-width: 600px; margin: 40px auto; padding: 0 5%; }
     .card {
       background: var(--bg-card);
@@ -39,7 +37,6 @@
     }
     h1 { color: var(--neon-yellow); font-size: 1.7rem; margin-bottom: 10px; text-transform: uppercase; }
     p.desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; }
-    
     .form-group { margin-bottom: 18px; }
     label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
     input, select {
@@ -47,7 +44,6 @@
       background: #060b28; color: #fff; font-size: 0.95rem;
     }
     input:focus, select:focus { outline: none; border-color: var(--neon-yellow); }
-    
     .btn {
       width: 100%;
       background: var(--neon-yellow);
@@ -133,7 +129,6 @@
   <script>
     function kirimKlaim(e) {
       e.preventDefault();
-      // GANTI DENGAN NOMOR WHATSAPP ADMIN (awali dengan 62)
       const nomorAdmin = "6281234567890"; 
 
       const nickname = document.getElementById("nickname").value;
