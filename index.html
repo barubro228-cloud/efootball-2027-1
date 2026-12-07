@@ -1,1 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eFootball 2027 Arena | Komunitas & Turnamen</title>
+  <style>
+    :root {
+      --bg-dark: #060b28;
+      --bg-card: #0e1642;
+      --neon-yellow: #ffe600;
+      --neon-pink: #ff0055;
+      --text-light: #ffffff;
+      --text-muted: #b0b8d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+    
+    header {
+      background: rgba(6, 11, 40, 0.95);
+      border-bottom: 2px solid var(--neon-yellow);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; color: var(--neon-yellow); }
+    .logo span { color: var(--neon-pink); }
+    nav a { color: var(--text-light); text-decoration: none; margin-left: 18px; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { color: var(--neon-yellow); }
+    nav a.nav-klaim {
+      background: var(--neon-pink);
+      padding: 6px 14px;
+      border-radius: 4px;
+      color: #fff;
+    }
 
+    .hero {
+      background: linear-gradient(135deg, #060b28 0%, #16236e 100%);
+      padding: 80px 5%;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero h1 { font-size: 2.6rem; text-transform: uppercase; margin-bottom: 15px; }
+    .hero h1 span { color: var(--neon-yellow); }
+    .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; }
+    .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      background: var(--neon-yellow);
+      color: #060b28;
+      padding: 12px 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #fff; transform: translateY(-2px); }
+    .btn-pink {
+      background: var(--neon-pink);
+      color: #ffffff;
+    }
+    .btn-pink:hover { background: #ff3377; color: #fff; }
+
+    .container { max-width: 1100px; margin: 50px auto; padding: 0 5%; }
+    .section-title { font-size: 1.8rem; margin-bottom: 25px; border-left: 5px solid var(--neon-pink); padding-left: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,230,0,0.2);
+      border-radius: 8px;
+      padding: 25px;
+    }
+    .card h3 { color: var(--neon-yellow); margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; }
+
+    .form-box { background: var(--bg-card); padding: 30px; border-radius: 8px; max-width: 600px; margin: 0 auto; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #2c3a7a;
+      background: #060b28; color: #fff;
+    }
+    footer { text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 60px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">eFOOTBALL <span>2027</span></div>
+    <nav>
+      <a href="#turnamen">Turnamen</a>
+      <a href="#daftar">Daftar</a>
+      <a href="klaim.html" class="nav-klaim">Klaim Hadiah</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Arena Kompetisi <span>eFootball 2027</span></h1>
+    <p>Platform resmi komunitas, jadwal liga mingguan, dan turnamen online antar pemain Mobile & Konsol.</p>
+    <div class="hero-buttons">
+      <a href="#daftar" class="btn">Daftar Turnamen</a>
+      <a href="klaim.html" class="btn btn-pink">Klaim Hadiah Koin</a>
+    </div>
+  </section>
+
+  <div class="container" id="turnamen">
+    <h2 class="section-title">Info Kompetisi Aktif</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Weekend League Cup</h3>
+        <p>Format sistem gugur (Knockout) 64 peserta. Terbuka untuk semua pengguna eFootball 2027 Mobile.</p>
+        <strong>Hadiah: Voucher 1040 Koin</strong>
+      </div>
+      <div class="card">
+        <h3>Liga Komunitas Divisi 1</h3>
+        <p>Kompetisi format klasemen penuh selama 4 pekan. Wajib menggunakan tim Dream Team maksimal 3100.</p>
+        <strong>Status: Pendaftaran Dibuka</strong>
+      </div>
+      <div class="card">
+        <h3>Giveaway Mingguan</h3>
+        <p>Pemenang undian komunitas bisa langsung menukarkan hadiah voucher koin atau saldo e-wallet.</p>
+        <strong><a href="klaim.html" style="color: #ffe600;">Klik di sini untuk Klaim →</a></strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="daftar">
+    <h2 class="section-title">Formulir Pendaftaran Peserta</h2>
+    <div class="form-box">
+      <form onsubmit="alert('Data pendaftaran berhasil dikirim! Admin akan menghubungi via WhatsApp.'); return false;">
+        <div class="form-group">
+          <label>Nama Lengkap / Nickname</label>
+          <input type="text" placeholder="Contoh: GarudaFC" required>
+        </div>
+        <div class="form-group">
+          <label>User ID eFootball 2027</label>
+          <input type="text" placeholder="Contoh: 123-456-789" required>
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp Aktif</label>
+          <input type="tel" placeholder="0812xxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label>Platform Bermain</label>
+          <select>
+            <option>Android / iOS (Mobile)</option>
+            <option>PlayStation / Xbox / PC</option>
+          </select>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Kirim Pendaftaran</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Komunitas eFootball 2027 Indonesia. Situs penggemar independen & tidak berafiliasi langsung dengan KONAMI.</p>
+  </footer>
+
+</body>
+</html>
